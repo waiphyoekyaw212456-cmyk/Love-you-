@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>အချစ်ပင် • 24.5.2022 - 24.12.2026 🌸</title>
+    <style>
+        :root {
+            --bg-cream: #fdf7f2;
+            --pink-soft: #fde2e8;
+            --pink-mid: #f7a8b8;
+            --rose: #e65c82;
+            --rose-deep: #b82952;
+            --ink: #3d242c;
+            --muted: #8a6470;
+            --card: #ffffff;
+            --border: #f3d5dd;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #fffaf6, var(--bg-cream) 55%, #fae8ec);
+            font-family: "Myanmar Text", "Pyidaungsu", system-ui, sans-serif;
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* Floating Petals Layer */
+        .petal-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -30px;
+            opacity: 0;
+            animation: fall linear infinite;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.75; }
+            100% { transform: translateY(110vh) translateX(40px) rotate(220deg); opacity: 0; }
+        }
+
+        .top-pill-bar {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--rose-deep);
+            box-shadow: 0 8px 20px rgba(184, 41, 82, 0.1);
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 18px 40px;
+        }
+
+        /* Step 1: Envelope Lock Screen */
+        .envelope-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 55px rgba(184, 41, 82, 0.14);
+            text-align: center;
+            position: relative;
+        }
+
+        .envelope-flap {
+            height: 110px;
+            background: linear-gradient(135deg, #ffd1dc, #ffe6ec);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            position: relative;
+        }
+
+        .wax-seal {
+            width: 62px;
+            height: 62px;
+            background: radial-gradient(circle at 30% 30%, #ff7a9c, #d93864);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            margin: -34px auto 12px;
+            position: relative;
+            z-index: 2;
+            border: 4px solid #fff;
+            box-shadow: 0 8px 20px rgba(217, 56, 100, 0.3);
+            animation: sealPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        .envelope-body {
+            padding: 6px 26px 32px;
+        }
+
+        .envelope-body h1 {
+            margin: 6px 0 8px;
+            font-size: 1.6rem;
+            color: var(--rose-deep);
+        }
+
+        .envelope-body p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 0.96rem;
+            line-height: 1.7;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 999px;
+            border: 2px solid #f2cbd6;
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--rose-deep);
+            outline: none;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .pass-input:focus {
+            border-color: var(--rose);
+            box-shadow: 0 0 0 4px rgba(230, 92, 130, 0.14);
+        }
+
+        .error-msg {
+            min-height: 24px;
+            margin: 10px 0 12px;
+            font-size: 0.9rem;
+            color: var(--rose-deep);
+        }
+
+        .open-btn {
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 24px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #f27c9d, #d93864);
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(217, 56, 100, 0.26);
+            transition: transform 0.15s ease;
+        }
+
+        .open-btn:active {
+            transform: scale(0.97);
+        }
+
+        .shake {
+            animation: shakeX 0.36s ease;
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* Step 2: Growing Love Tree */
+        .tree-screen {
+            display: none;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+        }
+
+        .tree-box {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 28px 18px 24px;
+            box-shadow: 0 20px 50px rgba(184, 41, 82, 0.08);
+            cursor: pointer;
+            position: relative;
+        }
+
+        svg.love-tree {
+            width: 100%;
+            max-width: 280px;
+            height: 240px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .trunk {
+            stroke: #8d5c48;
+            stroke-linecap: round;
+            fill: none;
+            transition: stroke-dashoffset 1.2s ease, opacity 0.6s ease;
+        }
+
+        .leaf-group {
+            transform-origin: center;
+            transform: scale(0);
+            opacity: 0;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+        }
+
+        .leaf-group.grown {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .sprout {
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            transform-origin: 140px 195px;
+        }
+
+        .water-drop {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            font-size: 1.5rem;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .water-drop.animate {
+            animation: dropFall 0.9s ease-out forwards;
+        }
+
+        @keyframes dropFall {
+            0% { transform: translate(-50%, -20px) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, 55px) scale(1.1); opacity: 0; }
+        }
+
+        .tree-hint {
+            margin: 14px 0 0;
+            font-size: 0.96rem;
+            color: var(--rose-deep);
+            font-weight: 600;
+        }
+
+        .continue-btn {
+            display: none;
+            margin: 18px auto 0;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            background: var(--rose);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(230, 92, 130, 0.25);
+        }
+
+        /* Step 3: Main Story Sections */
+        .story-screen {
+            display: none;
+            width: 100%;
+            max-width: 560px;
+            flex-direction: column;
+            gap: 20px;
+            animation: fadeUp 0.6s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            padding: 26px 22px;
+            box-shadow: 0 16px 40px rgba(184, 41, 82, 0.08);
+            text-align: center;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--rose);
+            background: #fff0f4;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 1.4rem;
+            color: var(--rose-deep);
+        }
+
+        .card p {
+            margin: 0 0 14px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        .big-days {
+            font-size: 3.1rem;
+            font-weight: 800;
+            color: var(--rose-deep);
+            line-height: 1.1;
+            margin: 8px 0 4px;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .counter-item {
+            background: #fdf6f8;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 8px;
+        }
+
+        .counter-item strong {
+            display: block;
+            font-size: 1.55rem;
+            color: var(--rose-deep);
+        }
+
+        .counter-item span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Promise Card */
+        .promise-heart-btn {
+            border: none;
+            background: #fff0f4;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            margin: 6px auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 22px rgba(230, 92, 130, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .promise-heart-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .promise-list {
+            display: none;
+            text-align: left;
+            background: #fff9fb;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-top: 10px;
+            line-height: 1.9;
+            font-size: 0.96rem;
+        }
+
+        .promise-list div {
+            margin-bottom: 8px;
+        }
+
+        .promise-list div:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Scratch Card */
+        .scratch-wrap {
+            position: relative;
+            height: 140px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px dashed #eab3c3;
+            margin-top: 12px;
+            background: #fff7fa;
+        }
+
+        .scratch-secret {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .scratch-secret strong {
+            font-size: 1.15rem;
+            color: var(--rose-deep);
+        }
+
+        .scratch-secret span {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        canvas#scratchCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .chip-row {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chip-btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--rose-deep);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .chip-btn:hover {
+            background: #fff0f4;
+        }
+
+        /* Confetti Burst */
+        .confetti {
+            position: fixed;
+            font-size: 1.3rem;
+            pointer-events: none;
+            z-index: 30;
+            animation: burst 1.2s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% { transform: translate(0, 0) scale(0.8); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
+    <div class="top-pill-bar" id="topPill">Password မှန်မှ ဖွင့်ကြည့်လို့ရမယ် Link 🔒 🧸</div>
+
+    <main class="stage">
+        <!-- STEP 1: Secret Lock Envelope -->
+        <section class="envelope-card" id="lockScreen">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">💌</div>
+            <div class="envelope-body">
+                <h1>တို့နှစ်ယောက် စတွဲတဲ့နေ့?</h1>
+                <p>အရိပ်အမြွက် — မေ့ရင်တော့ စိတ်ကောက်မယ်နော် 🥺</p>
+                <input
+                    type="text"
+                    id="passInput"
+                    class="pass-input"
+                    placeholder="24.5.2022"
+                    autocomplete="off"
+                >
+                <div class="error-msg" id="errorMsg"></div>
+                <button type="button" class="open-btn" id="openBtn">ဖွင့်မယ် 💖</button>
+            </div>
+        </section>
+
+        <!-- STEP 2: Growing Love Tree -->
+        <section class="tree-screen" id="treeScreen">
+            <div class="tree-box" id="treeBox">
+                <span class="water-drop" id="waterDrop">💧</span>
+                <svg class="love-tree" viewBox="0 0 280 240" aria-label="Growing Love Tree">
+                    <ellipse cx="140" cy="202" rx="68" ry="12" fill="#e5d5c5" />
+
+                    <!-- Sprout (initial) -->
+                    <g class="sprout" id="sproutGroup">
+                        <path d="M140 198 Q140 176 140 166" stroke="#6aa84f" stroke-width="4" stroke-linecap="round" fill="none" />
+                        <ellipse cx="127" cy="166" rx="14" ry="8" transform="rotate(-22 127 166)" fill="#8ac970" />
+                        <ellipse cx="153" cy="166" rx="14" ry="8" transform="rotate(22 153 166)" fill="#6aa84f" />
+                    </g>
+
+                    <!-- Growing Trunk & Branches -->
+                    <path class="trunk" id="trunkMain" d="M140 202 Q138 150 140 96" stroke-width="10" stroke-dasharray="120" stroke-dashoffset="120" />
+                    <path class="trunk" id="branchL" d="M139 145 Q110 128 96 105" stroke-width="5" stroke-dasharray="60" stroke-dashoffset="60" />
+                    <path class="trunk" id="branchR" d="M141 138 Q170 122 184 98" stroke-width="5" stroke-dasharray="60" stroke-dashoffset="60" />
+
+                    <!-- Leaf Canopy -->
+                    <g class="leaf-group" id="canopyGroup">
+                        <circle cx="140" cy="82" r="42" fill="#7fc172" />
+                        <circle cx="102" cy="100" r="32" fill="#6ab05f" />
+                        <circle cx="178" cy="96" r="34" fill="#8ccf7c" />
+                        <circle cx="128" cy="64" r="24" fill="#9bd88b" />
+                        <circle cx="162" cy="72" r="22" fill="#6ab05f" />
+                        <text x="115" y="92" font-size="16">🌸</text>
+                        <text x="155" y="84" font-size="15">💗</text>
+                        <text x="135" y="106" font-size="14">🌸</text>
+                    </g>
+                </svg>
+                <p class="tree-hint" id="treeHint">💧 အချစ်ပင်လေးကို ရေလောင်းဖို့ ဒီစာကိုနှိပ်ပါ</p>
+            </div>
+            <button type="button" class="continue-btn" id="continueBtn">အမှတ်တရတွေ ဆက်ကြည့်မယ် ✨</button>
+        </section>
+
+        <!-- STEP 3: Anniversary Story, Counter, Promise & Scratch Card -->
+        <section class="story-screen" id="storyScreen">
+            <div class="card">
+                <span class="section-label">အပိုင်း ၁ • အတူဖြတ်သန်းခဲ့တဲ့ အချိန်များ</span>
+                <h2>နှစ်ယောက်အတူ လျှောက်လှမ်းခဲ့တဲ့ ရက်စွဲများ</h2>
+                <p>24.5.2022 ကနေ 24.12.2026 အထိ အတူတူ ရှိနေပေးခဲ့တာ ကျေးဇူးအများကြီးတင်ပါတယ် 💖</p>
+                <div class="big-days" id="totalDaysNum">0</div>
+                <p style="margin-bottom:0;">အတူရှိခဲ့တဲ့ စုစုပေါင်း ရက်ပေါင်း</p>
+
+                <div class="counter-grid">
+                    <div class="counter-item">
+                        <strong id="yearsNum">0</strong>
+                        <span>နှစ်</span>
+                    </div>
+                    <div class="counter-item">
+                        <strong id="monthsNum">0</strong>
+                        <span>လ</span>
+                    </div>
+                    <div class="counter-item">
+                        <strong id="daysNum">0</strong>
+                        <span>ရက်</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="section-label">အပိုင်း ၂ • ကတိသစ္စာများ</span>
+                <h2>အချစ်ပင်ထက်က အမှတ်အသား</h2>
+                <p>အောက်က အသည်းလေးကို နှိပ်ကြည့်ပါဦး — ရင်ခုန်သံလေး ကြားရလိမ့်မယ် 💗</p>
+                <button type="button" class="promise-heart-btn" id="promiseBtn">💖</button>
+                <div class="promise-list" id="promiseList">
+                    <div>🌱 လာမယ့် နှစ်တွေအားလုံးမှာလည်း ဒီလက်ကို ဘယ်တော့မှ မလွှတ်ဘဲ အတူလျှောက်လှမ်းပါ့မယ်။</div>
+                    <div>🥺 စိတ်ကောက်ရင်တောင် ညမအိပ်ခင် အမြဲချော့ပြီး ညှိနှိုင်းပါ့မယ်။</div>
+                    <div>✨ မင်းရဲ့ ကျန်းမာရေးနဲ့ ပျော်ရွှင်မှုကို အရာရာထက် ဦးစားပေး စောင့်ရှောက်ပါ့မယ်။</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="section-label">အပိုင်း ၃ • လျှို့ဝှက်ကတ်</span>
+                <h2>လျှို့ဝှက်ကတ်လေး ခြစ်ကြည့်ပါ</h2>
+                <p>အပေါ်က ခဲလွှာလေးကို လက်နဲ့ (သို့) Mouse နဲ့ ပွတ်ခြစ်ကြည့်လိုက်နော် 🎀</p>
+
+                <div class="scratch-wrap">
+                    <div class="scratch-secret">
+                        <strong>24.5.2022 — 24.12.2026 💕</strong>
+                        <span>ဒီတစ်သက် ညစာ ကိုယ်ဝယ်ကျွေးမယ်နော် 🍜✨</span>
+                    </div>
+                    <canvas id="scratchCanvas"></canvas>
+                </div>
+
+                <div class="chip-row">
+                    <button type="button" class="chip-btn" id="revealAllBtn">အကုန်ခြစ်ပြမယ် ✨</button>
+                    <button type="button" class="chip-btn" id="resetScratchBtn">ကတ်ပြန်ပိတ်မယ် 🔄</button>
+                    <button type="button" class="chip-btn" id="lockBackBtn">Lock ပြန်တင်မယ် 🔒</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const REQUIRED_CODE = "24.5.2022";
+        const START_DATE = new Date(2022, 4, 24);
+        const TARGET_DATE = new Date(2026, 11, 24);
+
+        const topPill = document.getElementById("topPill");
+        const lockScreen = document.getElementById("lockScreen");
+        const treeScreen = document.getElementById("treeScreen");
+        const storyScreen = document.getElementById("storyScreen");
+   
